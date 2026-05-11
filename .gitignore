@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+dist
+out
+*.mp4
+*.mov
+render-server/public/uploads/*
+!render-server/public/uploads/.gitkeep
+render-server/public/out/*
+!render-server/public/out/.gitkeep
+project/captions.from-srt.json

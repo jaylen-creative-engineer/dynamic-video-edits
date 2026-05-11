@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,500
+This line becomes a caption window.
+
+2
+00:00:02,500 --> 00:00:05,000
+Edit clips using the transcript timing.

@@ -1,0 +1,28 @@
+{
+  "name": "cut-remotion",
+  "private": true,
+  "workspaces": [
+    "editor",
+    "render-server"
+  ],
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "build": "remotion bundle src/index.ts",
+    "render": "remotion render src/index.ts VideoEdit out/video.mp4",
+    "render:spec": "node scripts/render-from-edit-spec.mjs",
+    "validate": "node scripts/validate-integration.mjs",
+    "editor": "npm run dev -w editor",
+    "server": "npm run start -w render-server"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.221"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.221",
+    "@types/react": "^18.3.12",
+    "@types/web": "^0.0.269",
+    "typescript": "^5.7.2"
+  }
+}

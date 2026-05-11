@@ -1,0 +1,16 @@
+---
+description: Programmatic video edits — spec + Remotion code workflow for AI agents
+alwaysApply: true
+---
+
+# Dynamic video edits
+
+When the user describes **timeline or caption changes**, update `project/edit-spec.json` (see `project/edit-spec.example.json`) or the JSON the editor exports.
+
+When they describe **look, motion, branding, or “high quality” captions**, edit Remotion code in `src/VideoEditComposition.jsx` and/or add components under `src/programmatic/`. The spec alone cannot encode arbitrary design.
+
+Transcripts: use `scripts/srt-to-captions.mjs` to turn SRT into caption arrays, then merge into the edit spec.
+
+After substantive changes, run **`npm run validate`** (typecheck + Remotion compositions + sync default `videoSrc` from `public/`), or **`npm run render:spec`** / **`npm run studio`** to verify visually.
+
+Full workflow and rationale: **`AGENTS.md`**.
