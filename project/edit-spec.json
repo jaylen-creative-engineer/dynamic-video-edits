@@ -1,0 +1,30 @@
+{
+  "$comment": "Working spec for npm run render:spec. Adjust assets and paths; see project/edit-spec.example.json",
+  "version": 1,
+  "composition": "VideoEdit",
+  "assets": {
+    "video": "IMG_0891.MOV"
+  },
+  "timing": {
+    "fps": 30,
+    "durationHintSec": 60
+  },
+  "frame": {
+    "width": 1920,
+    "height": 1080
+  },
+  "captions": [
+    { "start": 0, "end": 2.5, "text": "Example caption from transcript or AI." }
+  ],
+  "edits": [
+    {
+      "type": "trim",
+      "startTime": 0,
+      "endTime": 60,
+      "label": "Full clip (adjust for real duration)"
+    }
+  ],
+  "output": {
+    "file": "out/render.mp4"
+  }
+}
