@@ -1,0 +1,58 @@
+{
+  "$comment": "Split-screen example. Copy to project/edit-spec.json, add your files to public/, then run: npm run render:spec",
+  "version": 1,
+  "composition": "SplitScreen",
+
+  "assets": {
+    "bottomVideo": "interview.mp4",
+
+    "topMedia": {
+      "type": "video",
+      "src": "broll.mp4",
+      "label": "Source footage",
+      "startFrom": 0
+    }
+  },
+
+  "$topMediaAlternatives": {
+    "$comment": "Other values for topMedia — swap in whichever fits your content",
+
+    "image_example": {
+      "type": "image",
+      "src": "research-paper.png",
+      "label": "Smith et al. 2024"
+    },
+
+    "text_card_example": {
+      "type": "text",
+      "eyebrow": "RESEARCH",
+      "content": "Exercise reduces cognitive decline by 38%",
+      "subtitle": "Longitudinal study, n = 4,200 — NEJM 2024",
+      "label": null
+    }
+  },
+
+  "splitRatio": 0.5,
+  "gap": 4,
+  "captionStyle": "broadcast",
+
+  "timing": {
+    "fps": 30,
+    "durationHintSec": 60
+  },
+
+  "frame": {
+    "width": 1920,
+    "height": 1080
+  },
+
+  "captions": [
+    { "start": 0,  "end": 3.5, "text": "New research shows a surprising connection." },
+    { "start": 4,  "end": 8,   "text": "Regular exercise reshapes how we think and remember." },
+    { "start": 9,  "end": 13,  "text": "Scientists tracked 4,200 adults over a decade." }
+  ],
+
+  "output": {
+    "file": "out/split-screen.mp4"
+  }
+}

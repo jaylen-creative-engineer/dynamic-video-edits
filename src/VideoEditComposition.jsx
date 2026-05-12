@@ -16,6 +16,8 @@ import {
   Sequence,
   staticFile,
 } from "remotion";
+import { CaptionOverlay } from "./programmatic/CaptionOverlay";
+import { normalizePublicAssetPath } from "./programmatic/normalizePublicAssetPath";
 
 function resolveVideoSrc(videoSrc) {
   if (!videoSrc) {
@@ -27,7 +29,7 @@ function resolveVideoSrc(videoSrc) {
   ) {
     return videoSrc;
   }
-  return staticFile(videoSrc);
+  return staticFile(normalizePublicAssetPath(videoSrc));
 }
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -57,57 +59,6 @@ function resolveVideoSrc(videoSrc) {
  * @property {EditBlock[]} edits
  * @property {number} fps
  */
-
-// ─── Caption Component ────────────────────────────────────────────────────────
-
-function CaptionOverlay({ captions, fps }) {
-  const frame = useCurrentFrame();
-  const currentTimeSec = frame / fps;
-
-  const active = captions.find(
-    (c) => currentTimeSec >= c.start && currentTimeSec <= c.end
-  );
-
-  if (!active) return null;
-
-  // Fade in/out within the caption window
-  const startFrame = active.start * fps;
-  const endFrame = active.end * fps;
-  const opacity = interpolate(
-    frame,
-    [startFrame, startFrame + 6, endFrame - 6, endFrame],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div
-        style={{
-          position: "absolute",
-          bottom: 80,
-          left: "50%",
-          transform: "translateX(-50%)",
-          background: "rgba(0,0,0,0.82)",
-          padding: "14px 32px",
-          borderRadius: 6,
-          fontSize: 42,
-          fontFamily: "'DM Sans', sans-serif",
-          fontWeight: 500,
-          color: "#F0F0F0",
-          textAlign: "center",
-          maxWidth: "80%",
-          borderLeft: "4px solid #E8FF47",
-          opacity,
-          letterSpacing: "-0.3px",
-          lineHeight: 1.3,
-        }}
-      >
-        {active.text}
-      </div>
-    </AbsoluteFill>
-  );
-}
 
 // ─── Transition Component ─────────────────────────────────────────────────────
 
@@ -233,7 +184,7 @@ function OverlayBlock({ edit, fps }) {
 
 // ─── Main Composition ─────────────────────────────────────────────────────────
 
-export const VideoEditComposition = ({ videoSrc, captions = [], edits = [], fps = 30 }) => {
+export const VideoEditComposition = ({ videoSrc, captions = [], edits = [], fps = 30, captionStyle = "default" }) => {
   const trimEdits = edits.filter((e) => e.type === "trim");
   const overlayEdits = edits.filter((e) => e.type === "overlay");
   const transitionEdits = edits.filter((e) => e.type === "transition");
@@ -282,7 +233,7 @@ export const VideoEditComposition = ({ videoSrc, captions = [], edits = [], fps 
       ))}
 
       {/* Captions */}
-      <CaptionOverlay captions={captions} fps={fps} />
+      <CaptionOverlay captions={captions} fps={fps} captionStyle={captionStyle} />
     </AbsoluteFill>
   );
 };
