@@ -10,12 +10,42 @@ Programmatic video editing powered by [Remotion](https://remotion.dev). You desc
 describe intent → agent edits repo files → render proves it
 ```
 
-There are two layers, depending on what kind of edit you want:
+There are three layers, depending on what kind of edit you want:
 
 | You want to change… | Agent edits | Command to verify |
 |---------------------|-------------|-------------------|
+| The creative plan (hook, beats, shot list, visual direction) | `project/briefs/*.json` | Editor UI → Brief stage (`npm run editor` + `npm run server`) |
 | Timeline structure (cuts, trims, transitions, captions) | `project/edit-spec.json` | `npm run render:spec` |
 | Visual design (typography, motion, overlays, branding, new layers) | `src/VideoEditComposition.jsx` or `src/programmatic/` | `npm run render:spec` or `npm run studio` |
+
+---
+
+## Idea → Brief → Edit (the upstream workflow)
+
+The editor (`npm run editor`) opens on an **Idea** screen: describe a post, paste any
+research, pick a format (short-form 9:16 or talking-head 16:9) and a target length.
+
+With the render server running and `ANTHROPIC_API_KEY` set, **Build the brief** calls
+Claude and returns a structured production brief — concept, scroll-stopping hook,
+narrative beats, a shootable shot list, visual language (palette/mood/movement),
+wardrobe direction, edit rhythm, and Remotion handoff hints (composition + caption
+style). Without an API key you get a blank template brief instead.
+
+The **Brief** stage is for review: every field is editable, shots carry a status
+(`planned → captured → placed`) so you can come back after shooting and track what
+you have. **Send to edit** seeds the timeline — captions from your hook + beats, one
+trim block per shot — and the **Edit** stage's Shots panel lets you mark shots
+captured and place them at the playhead. Export writes `project/edit-spec.json`,
+which renders via `npm run render:spec`.
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...   # enables AI brief generation
+npm run server                        # render + brief API on :3001
+npm run editor                        # UI on :5173
+```
+
+Briefs are saved as JSON under `project/briefs/` — see `project/brief.example.json`
+for the schema.
 
 ---
 
@@ -158,6 +188,8 @@ Then reference it in `edit-spec.json` as `"composition": "MyNewComposition"`.
 ```
 public/              ← source videos and assets (gitignored for .mp4/.mov)
 project/
+  briefs/            ← saved production briefs (Idea → Brief stage output)
+  brief.example.json ← brief schema example
   edit-spec.json     ← your edit (copy from edit-spec.example.json)
   transcript.srt     ← optional SRT transcript
 scripts/

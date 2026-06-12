@@ -33,6 +33,20 @@ const upload = multer({
   fs.mkdirSync(path.join(__dirname, dir), { recursive: true });
 });
 
+app.use(require("./briefs"));
+
+// Write project/edit-spec.json so the brief/editor hands off directly to
+// `npm run render:spec` (the repo's spec-driven render pipeline).
+app.post("/edit-spec", (req, res) => {
+  const spec = req.body;
+  if (!spec || typeof spec !== "object") {
+    return res.status(400).json({ error: "Body must be an edit-spec JSON object" });
+  }
+  const specPath = path.resolve(__dirname, "..", "project", "edit-spec.json");
+  fs.writeFileSync(specPath, JSON.stringify(spec, null, 2));
+  res.json({ ok: true, path: "project/edit-spec.json" });
+});
+
 const jobs = new Map();
 
 app.post("/upload", upload.single("video"), (req, res) => {
@@ -209,6 +223,12 @@ async function runRender(jobId, config) {
 app.listen(PORT, () => {
   console.log(`\ncut.remotion render server`);
   console.log(`   http://localhost:${PORT}`);
-  console.log(`   POST /upload   POST /render`);
-  console.log(`   GET  /render/progress/:id   GET /jobs\n`);
+  console.log(`   POST /upload   POST /render   POST /edit-spec`);
+  console.log(`   POST /brief/generate   GET/POST /briefs`);
+  console.log(`   GET  /render/progress/:id   GET /jobs`);
+  console.log(
+    process.env.ANTHROPIC_API_KEY
+      ? `   Brief generation: Claude (claude-opus-4-8)\n`
+      : `   Brief generation: TEMPLATE ONLY — set ANTHROPIC_API_KEY for AI briefs\n`
+  );
 });

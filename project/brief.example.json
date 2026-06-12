@@ -1,0 +1,113 @@
+{
+  "$comment": "Production brief example. Generated via the editor's Idea stage (POST /brief/generate) and saved under project/briefs/. The Brief stage edits this; 'Send to edit' converts it into project/edit-spec.json.",
+  "concept": "Most people think focus is about discipline. New research says it's about your environment — three changes matter more than willpower.",
+  "format": "short-form",
+  "duration_target_sec": 45,
+  "narrative_arc": {
+    "hook": "You don't have a discipline problem. You have a room problem.",
+    "beats": [
+      {
+        "label": "Setup",
+        "summary": "Everyone blames willpower for losing focus — but a 2024 study tracked 2,000 knowledge workers and found environment predicted deep work 3x better than self-control scores.",
+        "est_duration_sec": 10
+      },
+      {
+        "label": "The turn",
+        "summary": "Three environmental changes beat willpower: phone in another room, one visible task, fixed start cue.",
+        "est_duration_sec": 22
+      },
+      {
+        "label": "Payoff",
+        "summary": "Change the room, not yourself. Try one change tomorrow morning and watch what happens.",
+        "est_duration_sec": 13
+      }
+    ],
+    "resolution": "Stop optimizing your mind. Start optimizing your room. Follow for part 2 — the fixed start cue that doubled my output."
+  },
+  "shot_list": [
+    {
+      "id": "shot-01",
+      "beat": "Setup",
+      "description": "Talking head, deliver the hook straight to lens with a beat of silence after.",
+      "shot_type": "talking-head",
+      "framing": "MCU, eye level, subject center",
+      "est_duration_sec": 4,
+      "notes": "High energy, no smile until after the hook lands.",
+      "status": "planned",
+      "asset": null
+    },
+    {
+      "id": "shot-02",
+      "beat": "Setup",
+      "description": "Text-card insert showing the study stat: 'environment predicted deep work 3x better than self-control'.",
+      "shot_type": "text-card",
+      "framing": "Full-frame card",
+      "est_duration_sec": 6,
+      "notes": "Use the saturated yellow on dark; punch the '3x'.",
+      "status": "planned",
+      "asset": null
+    },
+    {
+      "id": "shot-03",
+      "beat": "The turn",
+      "description": "B-roll: hand placing phone in a drawer in another room, door closes.",
+      "shot_type": "b-roll",
+      "framing": "CU on hands, shallow DOF",
+      "est_duration_sec": 7,
+      "notes": "Fast, satisfying motion — this is change #1.",
+      "status": "planned",
+      "asset": null
+    },
+    {
+      "id": "shot-04",
+      "beat": "The turn",
+      "description": "B-roll: desk swept clean, single notebook with one written task remaining.",
+      "shot_type": "b-roll",
+      "framing": "Top-down, slow push-in",
+      "est_duration_sec": 8,
+      "notes": "Change #2 — one visible task.",
+      "status": "planned",
+      "asset": null
+    },
+    {
+      "id": "shot-05",
+      "beat": "The turn",
+      "description": "Talking head explaining the fixed start cue, gesture to an on-screen timer insert.",
+      "shot_type": "talking-head",
+      "framing": "MCU, slight angle, subject left third",
+      "est_duration_sec": 7,
+      "notes": "Change #3 — conversational, like telling a friend.",
+      "status": "planned",
+      "asset": null
+    },
+    {
+      "id": "shot-06",
+      "beat": "Payoff",
+      "description": "Talking head close: 'change the room, not yourself' + CTA.",
+      "shot_type": "talking-head",
+      "framing": "MCU, slow push-in",
+      "est_duration_sec": 13,
+      "notes": "Slow down delivery; let the line breathe before the CTA.",
+      "status": "planned",
+      "asset": null
+    }
+  ],
+  "visual_language": {
+    "palette": ["#FFD60A", "#FF3B30", "#3E8BFF", "#0A0A0C"],
+    "mood": "Punchy, confident, lab-report-meets-street",
+    "movement": "Static talking head, fast-cut b-roll, push-ins on payoff lines"
+  },
+  "wardrobe_direction": "Solid saturated primary (cobalt or red) against the dark set — no patterns, pops on a phone screen.",
+  "edit_rhythm": {
+    "pacing": "Cut every 2-4s through the turn; hold the final 8s static for the payoff",
+    "transitions": ["cut", "whip-cut into b-roll", "fade out at close"],
+    "music_direction": "Minimal percussive loop, duck under VO, drop out completely on the payoff line"
+  },
+  "remotion_hints": {
+    "composition": "VideoEditVertical",
+    "captionStyle": "social",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  }
+}
