@@ -2,6 +2,22 @@
 
 This repo is built so **intent becomes files**, then **files become pixels**. The human (or product) supplies vision in words; the AI's job is to **implement that vision in this repository**, not only to describe edits in chat.
 
+## Production briefs (upstream of the edit spec)
+
+`project/briefs/*.json` hold structured production briefs — concept, hook, narrative
+beats, shot list (with per-shot `status`: `planned`/`captured`/`placed` and an `asset`
+slot), visual language, wardrobe, edit rhythm, and `remotion_hints` that map to real
+compositions/caption styles. Schema example: `project/brief.example.json`.
+
+- Briefs are generated in the editor's **Idea** stage (`POST /brief/generate` on the
+  render server, Claude-backed when `ANTHROPIC_API_KEY` is set; schema lives in
+  `render-server/briefs.js`).
+- The editor's **Brief** stage edits them; **Send to edit** converts a brief into an
+  edit-spec (captions seeded from hook/beats, one trim per shot — see
+  `editor/src/lib/brief.js` → `briefToEditSpec`).
+- An agent asked to "plan a video" or "build a shot list" should write/edit a brief
+  file directly; an agent asked to change timing/cuts edits `project/edit-spec.json`.
+
 ## The loop
 
 1. **Resources** live in the repo: put source video and static assets under `public/` (for example `public/interview.mp4`). Reference them by **filename only** in specs (for example `interview.mp4`) so Remotion `staticFile()` resolves correctly.
